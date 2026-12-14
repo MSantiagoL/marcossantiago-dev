@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Marcos Santiago — sites, landing pages, sistemas e automações</title>
+  <meta name="description" content="Sites, landing pages, sistemas e automações. Atendimento remoto, com base em São Paulo. Orçamento no WhatsApp.">
+  <meta name="theme-color" content="#161412">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <!-- primeira pintura: nunca a página crua. O tema (?tema=) e o fundo ligam aqui, antes de qualquer arquivo; a folha
+       do site vem em <link> (segura a pintura até chegar), nunca pelo JS. Nada transiciona até a página assentar. -->
+  <script>
+    (function () {
+      var d = document.documentElement;
+      var t = new URLSearchParams(location.search).get('tema');
+      if (t === 'azul' || t === 'verde') d.dataset.tema = t;
+    })();
+  </script>
+  <style>
+    html { background: #0e0d0c; }
+    body { margin: 0; }
+    html:not(.assentou) *, html:not(.assentou) ::before, html:not(.assentou) ::after { transition: none !important; }
+  </style>
+  <link rel="stylesheet" href="/src/styles/site.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- camada fixa do globo: atrás do conteúdo, na frente das palavras gigantes -->
+  <canvas class="globo" aria-hidden="true"></canvas>
+  <!-- Os pontos que acendem no globo (src/motion/globo.js), em latitude e longitude; o nome é só para quem edita.
+       Alcance remoto no Brasil. São Paulo é a base (o WhatsApp é DDD 11). As outras cidades são um mapa provisório,
+       não escritórios: confirme ou troque a lista. data-cai e data-assume: na segunda frase, o ponto que apaga e o
+       vizinho que brilha (posição na lista, do 0). data-voa: o ponto que se solta e pousa no nome do projeto. -->
+  <ol class="globo__regioes" hidden data-cai="9" data-assume="10" data-voa="5">
+    <li data-lat="-9.97" data-lon="-67.81">Rio Branco</li>
+    <li data-lat="-3.12" data-lon="-60.02">Manaus</li>
+    <li data-lat="-15.60" data-lon="-56.10">Cuiabá</li>
+    <li data-lat="-30.03" data-lon="-51.23">Porto Alegre</li>
+    <li data-lat="-27.59" data-lon="-48.55">Florianópolis</li>
+    <li data-lat="-23.55" data-lon="-46.63">São Paulo</li>
+    <li data-lat="-15.79" data-lon="-47.93">Brasília</li>
+    <li data-lat="-19.92" data-lon="-43.94">Belo Horizonte</li>
+    <li data-lat="-12.97" data-lon="-38.50">Salvador</li>
+    <li data-lat="-8.05" data-lon="-34.88">Recife</li>
+    <li data-lat="-3.73" data-lon="-38.52">Fortaleza</li>
+  </ol>
+  <!-- o ponto que se solta do globo e vira o cursor da busca -->
+  <span class="ponto-voo" aria-hidden="true"></span>
+
+  <!-- @secao nav -->
+
+  <main id="conteudo">
+
+    <!-- @secao hero -->
+
+    <!-- @secao regioes -->
+
+    <!-- @secao dominio -->
+
+    <!-- @secao planos -->
+
+    <!-- @secao migracao -->
+
+    <!-- @secao suporte -->
+
+    <!-- @secao fecho -->
+  </main>
+
+  <!-- @secao rodape -->
+
+  <div class="barra" aria-hidden="true"><span class="barra__polegar"></span></div>
+
+  <svg class="filtros" aria-hidden="true" width="0" height="0">
+    <filter id="borrao-x" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="0 0"/>
+    </filter>
+  </svg>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

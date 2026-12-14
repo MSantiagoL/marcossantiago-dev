@@ -1,0 +1,27 @@
+<!-- 3. NOME DO PROJETO: o ponto do globo pousa no ponto aceso do campo -->
+<section class="dominio" id="dominio" data-secao="dominio">
+  <div class="dominio__topo" data-revela>
+    <h2 class="titulo">
+      <span class="linha"><span>Comece</span></span>
+      <span class="linha"><span>pelo nome.</span></span>
+    </h2>
+    <p class="corpo">Escreva o projeto. Site, landing page, sistema ou automação: o nome segue para o WhatsApp.</p>
+  </div>
+
+  <form class="busca" role="search" novalidate data-busca>
+    <label class="busca__rotulo" for="busca-nome">Nome do projeto</label>
+    <div class="busca__linha">
+      <div class="busca__campo">
+        <span class="busca__espelho" aria-hidden="true"></span>
+        <input class="busca__input" id="busca-nome" name="nome" type="text" autocomplete="off" autocapitalize="words" autocorrect="off" spellcheck="false" maxlength="48" placeholder="seuprojeto" aria-describedby="busca-erro">
+        <span class="busca__sufixo" aria-hidden="true"><span class="busca__ponto">.<span class="busca__luz"></span></span><span data-sufixo-resto></span></span>
+        <span class="busca__cursor" aria-hidden="true"></span>
+      </div>
+      <button class="botao-seta busca__enviar" type="submit" aria-label="Pedir orçamento deste nome">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 4.5 16.5 10 11 15.5"/></svg>
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 4.5 16.5 10 11 15.5"/></svg>
+      </button>
+    </div>
+    <p class="busca__erro" id="busca-erro" role="alert"></p>
+  </form>
+</section>
